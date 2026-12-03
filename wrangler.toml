@@ -1,0 +1,9 @@
+name = "zeroai-mcp"
+main = "src/worker.ts"
+compatibility_date = "2025-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Optional. Unset values use the public storefront defaults in src/copy.ts.
+# [vars]
+# ZEROAI_API_BASE = "https://zeroai.si/api/v1/storefront"
+# ZEROAI_SITE_ORIGIN = "https://zeroai.si"

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.shaodianzuo-code/zeroai",
+  "title": "ZeroAi",
+  "description": "Read-only ZeroAi membership and CDK catalog. 质保订阅，不保封号。",
+  "websiteUrl": "https://zeroai.si",
+  "repository": {
+    "url": "https://github.com/shaodianzuo-code/zeroai-mcp",
+    "source": "github",
+    "id": "1481817312"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "zeroai-mcp",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "ZEROAI_API_BASE",
+          "description": "Storefront API base URL. Defaults to https://zeroai.si/api/v1/storefront.",
+          "isRequired": false,
+          "format": "string",
+          "isSecret": false
+        },
+        {
+          "name": "ZEROAI_SITE_ORIGIN",
+          "description": "Site origin used to build purchase links. Defaults to https://zeroai.si.",
+          "isRequired": false,
+          "format": "string",
+          "isSecret": false
+        }
+      ]
+    }
+  ]
+}

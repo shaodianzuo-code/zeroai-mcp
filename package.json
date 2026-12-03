@@ -1,0 +1,50 @@
+{
+  "name": "zeroai-mcp",
+  "version": "0.1.0",
+  "description": "Read-only MCP for the ZeroAi storefront. Browse AI membership and CDK products, stock, and purchase links. 质保订阅，不保封号。",
+  "type": "module",
+  "license": "MIT",
+  "mcpName": "io.github.shaodianzuo-code/zeroai",
+  "bin": {
+    "zeroai-mcp": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "server.json"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && chmod +x dist/index.js",
+    "start": "node dist/index.js",
+    "test": "npm run build && node --experimental-strip-types --test test/catalog.test.ts",
+    "smoke": "npm run build && node --experimental-strip-types scripts/smoke.ts",
+    "prepublishOnly": "npm run build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shaodianzuo-code/zeroai-mcp.git"
+  },
+  "homepage": "https://zeroai.si",
+  "bugs": {
+    "url": "https://github.com/shaodianzuo-code/zeroai-mcp/issues"
+  },
+  "keywords": [
+    "mcp",
+    "zeroai",
+    "storefront",
+    "catalog"
+  ],
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.4.0",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "^2.4.0",
+    "@types/node": "^22.19.0",
+    "typescript": "^5.9.0"
+  }
+}
