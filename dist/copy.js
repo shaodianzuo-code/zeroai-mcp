@@ -1,6 +1,6 @@
 export const VERSION = '0.1.0';
 export const DISCLAIMER = '质保订阅，不保封号。';
-export const USER_AGENT = `ZeroAi-MCP/${VERSION}`;
+export const USER_AGENT = `ZeroAi-MCP/${VERSION} (+https://github.com/shaodianzuo-code/zeroai-mcp)`;
 export const DEFAULT_API_BASE = 'https://zeroai.si/api/v1/storefront';
 export const DEFAULT_SITE_ORIGIN = 'https://zeroai.si';
 export const INSTRUCTIONS = '只读查询 ZeroAi（https://zeroai.si）的 AI 会员与 CDK 商品、库存和购买链接。不能代下单，也不能代付款。质保订阅，不保封号。';

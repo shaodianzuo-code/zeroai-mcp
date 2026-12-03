@@ -35,6 +35,7 @@ test('versions and registry manifest stay aligned', () => {
     version: string;
     description: string;
     repository: { url: string; subfolder?: string };
+    remotes?: { type: string; url: string }[];
     packages: { identifier: string; version: string; transport: { type: string } }[];
   };
   assert.equal(pkg.version, VERSION);
@@ -44,6 +45,8 @@ test('versions and registry manifest stay aligned', () => {
   assert.equal(server.packages[0]?.identifier, 'zeroai-mcp');
   assert.equal(server.packages[0]?.version, pkg.version);
   assert.equal(server.packages[0]?.transport.type, 'stdio');
+  assert.equal(server.remotes?.[0]?.type, 'streamable-http');
+  assert.equal(server.remotes?.[0]?.url, 'https://zeroai-mcp.zeroai-store.workers.dev/mcp');
   assert.equal(server.repository.url, 'https://github.com/shaodianzuo-code/zeroai-mcp');
   assert.equal(server.repository.subfolder, undefined);
   assert.match(readFileSync(join(root, 'README.md'), 'utf8'), /github:shaodianzuo-code\/zeroai-mcp/);

@@ -10,6 +10,12 @@
     "id": "1481817312"
   },
   "version": "0.1.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://zeroai-mcp.zeroai-store.workers.dev/mcp"
+    }
+  ],
   "packages": [
     {
       "registryType": "npm",

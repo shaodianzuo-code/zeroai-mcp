@@ -2,7 +2,7 @@ export const VERSION = '0.1.0';
 
 export const DISCLAIMER = '质保订阅，不保封号。';
 
-export const USER_AGENT = `ZeroAi-MCP/${VERSION}`;
+export const USER_AGENT = `ZeroAi-MCP/${VERSION} (+https://github.com/shaodianzuo-code/zeroai-mcp)`;
 
 export const DEFAULT_API_BASE = 'https://zeroai.si/api/v1/storefront';
 

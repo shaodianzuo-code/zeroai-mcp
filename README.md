@@ -60,7 +60,7 @@ Node.js 20 or newer. No API key. `dist/` is committed, so a GitHub install does 
 | `ZEROAI_API_BASE` | `https://zeroai.si/api/v1/storefront` |
 | `ZEROAI_SITE_ORIGIN` | `https://zeroai.si` |
 
-请求使用 `User-Agent: ZeroAi-MCP/0.1.0`，超时 15 秒，失败再试一次，并把成功响应缓存约 45 秒。
+请求使用 `User-Agent: ZeroAi-MCP/0.1.0 (+https://github.com/shaodianzuo-code/zeroai-mcp)`，超时 15 秒，失败再试一次，并把成功响应缓存约 45 秒。
 
 ### 从 GitHub 运行 / Run from GitHub
 
@@ -192,9 +192,33 @@ VS Code 里的 Cline MCP 设置，通常写入 `cline_mcp_settings.json`。
 
 ## 远程 HTTP / Remote HTTP
 
-`src/worker.ts` 是同一套 6 个只读工具的 Streamable HTTP 版本，跑在 Cloudflare Workers 上。入口是 `/mcp`。代码已写好，还没有部署。
+同一套 6 个只读工具也可以走 Streamable HTTP，地址是 `https://zeroai-mcp.zeroai-store.workers.dev/mcp`。不需要 API Key。
 
-`src/worker.ts` serves the same six read-only tools over Streamable HTTP on Cloudflare Workers. The endpoint path is `/mcp`. The code is in the repo and is not deployed yet.
+The same six read-only tools are available over Streamable HTTP at `https://zeroai-mcp.zeroai-store.workers.dev/mcp`. No API key.
+
+### Cursor
+
+```json
+{
+  "mcpServers": {
+    "zeroai": {
+      "url": "https://zeroai-mcp.zeroai-store.workers.dev/mcp"
+    }
+  }
+}
+```
+
+### Claude
+
+```json
+{
+  "mcpServers": {
+    "zeroai": {
+      "url": "https://zeroai-mcp.zeroai-store.workers.dev/mcp"
+    }
+  }
+}
+```
 
 部署时：
 
@@ -207,21 +231,9 @@ npx wrangler login
 npx wrangler deploy
 ```
 
-3. 部署完成后，客户端地址是 `https://zeroai-mcp.<你的子域>.workers.dev/mcp`。
+3. 部署完成后，客户端地址是 `https://zeroai-mcp.<你的子域>.workers.dev/mcp`。当前地址是 `https://zeroai-mcp.zeroai-store.workers.dev/mcp`。
 4. 不需要 API Key。只有在你想改默认商店地址时，才在 `wrangler.toml` 里取消 `ZEROAI_API_BASE` 和 `ZEROAI_SITE_ORIGIN` 的注释。
-5. 部署成功后，可以把这个 URL 写进 `server.json` 的 `remotes`。现在还没有线上地址，所以 manifest 里只有 stdio 包。
-
-Cursor 远程配置示例：
-
-```json
-{
-  "mcpServers": {
-    "zeroai": {
-      "url": "https://zeroai-mcp.<account-subdomain>.workers.dev/mcp"
-    }
-  }
-}
-```
+5. `server.json` 的 `remotes` 已经写上这个地址。
 
 部署前可以先检查打包，这一步不需要令牌：
 
@@ -268,7 +280,7 @@ The root `Dockerfile` starts the committed `dist/` over stdio for directory heal
 - 名称：`io.github.shaodianzuo-code/zeroai`
 - npm 包名：`zeroai-mcp`（`package.json` 的 `mcpName` 与 `server.json` 的 `name` 一致）
 - 仓库：https://github.com/shaodianzuo-code/zeroai-mcp
-- 传输：stdio。远程 HTTP 部署后再补 `remotes`。
+- 传输：stdio，以及 Streamable HTTP `https://zeroai-mcp.zeroai-store.workers.dev/mcp`。
 
 建议的 GitHub Topics：`e-commerce`、`catalog`、`storefront`、`chatgpt`、`claude`、`grok`。
 

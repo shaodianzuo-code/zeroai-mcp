@@ -82,7 +82,13 @@ export class StorefrontClient {
     assertHttpUrl(endpoints.siteOrigin, 'ZEROAI_SITE_ORIGIN');
     this.base = new URL(endpoints.apiBase);
     this.siteOrigin = endpoints.siteOrigin.replace(/\/+$/, '');
-    this.fetchImpl = options.fetchImpl ?? fetch;
+    const fetchImpl = options.fetchImpl;
+    // Workers fetch throws "Illegal invocation" if it is stored and called later.
+    // Call the global fetch directly unless a test supplies its own function.
+    this.fetchImpl =
+      fetchImpl && fetchImpl !== fetch
+        ? (input, init) => fetchImpl(input, init)
+        : (input, init) => fetch(input, init);
     this.sleep = options.sleep ?? ((ms) => new Promise((resolve) => setTimeout(resolve, ms)));
     this.timeoutMs = options.timeoutMs ?? TIMEOUT_MS;
     this.cacheTtlMs = options.cacheTtlMs ?? CACHE_TTL_MS;
@@ -174,29 +180,49 @@ export class StorefrontClient {
 
   private async fetchJson(url: string): Promise<unknown> {
     const response = await this.request(url, 1);
+    const text = await response.text();
     if (response.status === 404) throw new StorefrontError('not found', 404);
     if (response.status === 400) throw new StorefrontError('bad request', 400);
-    if (!response.ok) throw new StorefrontError(`HTTP ${response.status}`, response.status);
-    const text = await response.text();
+    if (!response.ok) {
+      this.logUpstream(response.status, text);
+      throw new StorefrontError(`HTTP ${response.status}`, response.status);
+    }
     if (text.length > MAX_BODY_CHARS) throw new StorefrontError('response too large', response.status);
     try {
       return JSON.parse(text) as unknown;
     } catch {
+      this.logUpstream(response.status, text);
       throw new StorefrontError('response was not JSON', response.status);
     }
   }
 
+  private logUpstream(status: number, body: string): void {
+    const snippet = body.replace(/\s+/g, ' ').trim().slice(0, 180);
+    console.error(`storefront HTTP ${status} ${snippet}`);
+  }
+
   private async request(url: string, redirectsLeft: number): Promise<Response> {
-    const response = await this.fetchImpl(url, {
-      method: 'GET',
-      redirect: 'manual',
-      signal: AbortSignal.timeout(this.timeoutMs),
-      headers: {
-        Accept: 'application/json',
-        'Accept-Language': 'zh-CN',
-        'User-Agent': USER_AGENT,
-      },
-    });
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), this.timeoutMs);
+    let response: Response;
+    try {
+      response = await this.fetchImpl(url, {
+        method: 'GET',
+        redirect: 'manual',
+        signal: controller.signal,
+        headers: {
+          Accept: 'application/json',
+          'Accept-Language': 'zh-CN',
+          'User-Agent': USER_AGENT,
+        },
+      });
+    } catch (error) {
+      const message = error instanceof Error ? `${error.name}: ${error.message}` : 'fetch failed';
+      console.error(`storefront fetch failed ${message}`);
+      throw error;
+    } finally {
+      clearTimeout(timer);
+    }
     if (response.status < 300 || response.status >= 400) return response;
     if (redirectsLeft <= 0) throw new StorefrontError('too many redirects', response.status);
     const location = response.headers.get('location');
