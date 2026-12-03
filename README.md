@@ -190,56 +190,27 @@ VS Code 里的 Cline MCP 设置，通常写入 `cline_mcp_settings.json`。
 }
 ```
 
+[添加到 Cursor / Add to Cursor](https://cursor.com/install-mcp?name=zeroai&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsImdpdGh1YjpzaGFvZGlhbnp1by1jb2RlL3plcm9haS1tY3AiXX0=)
+
+## Glama
+
+[![shaodianzuo-code/zeroai-mcp MCP server](https://glama.ai/mcp/servers/shaodianzuo-code/zeroai-mcp/badges/score.svg)](https://glama.ai/mcp/servers/shaodianzuo-code/zeroai-mcp)
+
+Browse the tools and quality score on [Glama](https://glama.ai/mcp/servers/shaodianzuo-code/zeroai-mcp), or try the server online with [MCP Inspector](https://glama.ai/mcp/inspector).
+
+## Docker
+
+```bash
+docker run -i --rm ghcr.io/shaodianzuo-code/zeroai-mcp:0.1.0
+```
+
+镜像由 GitHub Actions 发布到 GHCR，走 stdio。 / Published to GHCR by GitHub Actions, stdio transport.
+
 ## 远程 HTTP / Remote HTTP
 
-同一套 6 个只读工具也可以走 Streamable HTTP，地址是 `https://zeroai-mcp.zeroai-store.workers.dev/mcp`。不需要 API Key。
+远程 HTTP 版本即将推出（coming soon）。目前请用上面的 `npx` 或 Docker 方式。
 
-The same six read-only tools are available over Streamable HTTP at `https://zeroai-mcp.zeroai-store.workers.dev/mcp`. No API key.
-
-### Cursor
-
-```json
-{
-  "mcpServers": {
-    "zeroai": {
-      "url": "https://zeroai-mcp.zeroai-store.workers.dev/mcp"
-    }
-  }
-}
-```
-
-### Claude
-
-```json
-{
-  "mcpServers": {
-    "zeroai": {
-      "url": "https://zeroai-mcp.zeroai-store.workers.dev/mcp"
-    }
-  }
-}
-```
-
-部署时：
-
-1. 准备 Cloudflare 账号，以及带 Workers Scripts 编辑权限的 API 令牌。也可以用交互登录代替令牌。
-2. 在仓库根目录执行：
-
-```bash
-npx wrangler login
-# 或者导出 CLOUDFLARE_API_TOKEN 和 CLOUDFLARE_ACCOUNT_ID
-npx wrangler deploy
-```
-
-3. 部署完成后，客户端地址是 `https://zeroai-mcp.<你的子域>.workers.dev/mcp`。当前地址是 `https://zeroai-mcp.zeroai-store.workers.dev/mcp`。
-4. 不需要 API Key。只有在你想改默认商店地址时，才在 `wrangler.toml` 里取消 `ZEROAI_API_BASE` 和 `ZEROAI_SITE_ORIGIN` 的注释。
-5. `server.json` 的 `remotes` 已经写上这个地址。
-
-部署前可以先检查打包，这一步不需要令牌：
-
-```bash
-npx wrangler deploy --dry-run --outdir dist-worker
-```
+Remote HTTP is coming soon. For now use the `npx` or Docker install above.
 
 ## 示例提示 / Example prompts
 
@@ -277,10 +248,11 @@ The root `Dockerfile` starts the committed `dist/` over stdio for directory heal
 
 `server.json` 按官方 MCP Registry 的 `2025-12-11` schema 编写。
 
-- 名称：`io.github.shaodianzuo-code/zeroai`
-- npm 包名：`zeroai-mcp`（`package.json` 的 `mcpName` 与 `server.json` 的 `name` 一致）
+- 名称：`io.github.shaodianzuo-code/zeroai-mcp`
+- `package.json` 的 `mcpName` 与 `server.json` 的 `name` 一致
 - 仓库：https://github.com/shaodianzuo-code/zeroai-mcp
-- 传输：stdio，以及 Streamable HTTP `https://zeroai-mcp.zeroai-store.workers.dev/mcp`。
+- 传输：stdio
+- OCI 镜像：`ghcr.io/shaodianzuo-code/zeroai-mcp:0.1.0`
 
 建议的 GitHub Topics：`e-commerce`、`catalog`、`storefront`、`chatgpt`、`claude`、`grok`。
 

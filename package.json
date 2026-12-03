@@ -4,7 +4,7 @@
   "description": "Read-only MCP for the ZeroAi storefront. Browse AI membership and CDK products, stock, and purchase links. 质保订阅，不保封号。",
   "type": "module",
   "license": "MIT",
-  "mcpName": "io.github.shaodianzuo-code/zeroai",
+  "mcpName": "io.github.shaodianzuo-code/zeroai-mcp",
   "bin": {
     "zeroai-mcp": "./dist/index.js"
   },

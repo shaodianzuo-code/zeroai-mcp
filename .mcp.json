@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "zeroai": {
+      "command": "npx",
+      "args": ["-y", "github:shaodianzuo-code/zeroai-mcp"]
+    }
+  }
+}

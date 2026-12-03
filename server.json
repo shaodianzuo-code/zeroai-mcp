@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.shaodianzuo-code/zeroai",
+  "name": "io.github.shaodianzuo-code/zeroai-mcp",
   "title": "ZeroAi",
   "description": "Read-only ZeroAi membership and CDK catalog. 质保订阅，不保封号。",
   "websiteUrl": "https://zeroai.si",
@@ -10,18 +10,10 @@
     "id": "1481817312"
   },
   "version": "0.1.0",
-  "remotes": [
-    {
-      "type": "streamable-http",
-      "url": "https://zeroai-mcp.zeroai-store.workers.dev/mcp"
-    }
-  ],
   "packages": [
     {
-      "registryType": "npm",
-      "registryBaseUrl": "https://registry.npmjs.org",
-      "identifier": "zeroai-mcp",
-      "version": "0.1.0",
+      "registryType": "oci",
+      "identifier": "ghcr.io/shaodianzuo-code/zeroai-mcp:0.1.0",
       "transport": {
         "type": "stdio"
       },
