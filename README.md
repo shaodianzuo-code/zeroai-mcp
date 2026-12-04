@@ -1,5 +1,7 @@
 # ZeroAi MCP
 
+[![Listed on chen.media/mcp](https://chen.media/mcp/badge/github-shaodianzuo-code-zeroai-mcp.svg)](https://chen.media/mcp/github-shaodianzuo-code-zeroai-mcp)
+
 在 Cursor、Claude、Cline 里查询 [ZeroAi](https://zeroai.si) 商城的 AI 会员与 CDK 商品、库存和购买链接。只读，不下单，也不付款。
 
 质保订阅，不保封号。
