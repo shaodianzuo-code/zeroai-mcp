@@ -1,0 +1,10 @@
+{
+  "name": "zeroai",
+  "description": "Read-only ZeroAi storefront lookup: AI membership and CDK products, stock, purchase links. Bundles the zeroai MCP server and an Agent Skill. 质保订阅，不保封号。",
+  "version": "0.1.0",
+  "author": { "name": "shaodianzuo-code" },
+  "homepage": "https://zeroai.si",
+  "repository": "https://github.com/shaodianzuo-code/zeroai-mcp",
+  "license": "MIT",
+  "keywords": ["mcp", "zeroai", "storefront", "catalog", "membership"]
+}

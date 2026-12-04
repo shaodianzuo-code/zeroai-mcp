@@ -1,0 +1,14 @@
+{
+  "name": "zeroai",
+  "owner": { "name": "shaodianzuo-code" },
+  "metadata": {
+    "description": "ZeroAi read-only storefront lookup (MCP server + Agent Skill)."
+  },
+  "plugins": [
+    {
+      "name": "zeroai",
+      "source": "./",
+      "description": "Look up AI membership and CDK products, stock and purchase links on the ZeroAi storefront. Read-only; you complete any purchase on the website. 质保订阅，不保封号。"
+    }
+  ]
+}
