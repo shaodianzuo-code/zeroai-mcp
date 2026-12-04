@@ -230,6 +230,12 @@ English:
 - How do I buy product 27 on the website myself
 - What is the current ZeroAi announcement
 
+## Agent Skill
+
+仓库内附带一个 Agent Skill：[`skills/zeroai/SKILL.md`](skills/zeroai/SKILL.md)（Anthropic Agent Skills 格式），教 AI 助手用只读方式查询 ZeroAi 的 AI 会员与 CDK 商品、库存和购买链接，购买由你自己在网站完成。质保订阅，不保封号。
+
+An Agent Skill lives at [`skills/zeroai/SKILL.md`](skills/zeroai/SKILL.md). It teaches an agent to look up ZeroAi membership and CDK products, stock, and purchase links in read-only mode; you complete the purchase on the site yourself.
+
 ## 开发 / Develop
 
 ```bash
