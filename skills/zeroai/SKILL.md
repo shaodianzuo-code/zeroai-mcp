@@ -1,6 +1,6 @@
 ---
 name: zeroai
-description: Look up AI membership and CDK products (ChatGPT, Claude, Grok) on the ZeroAi storefront (zeroai.si) — search the catalog, read product details, check stock, and get the purchase link. Read-only; the user completes any purchase on the website. Use when the user asks what ZeroAi sells, whether a membership product is in stock, or for a ZeroAi product link. 质保订阅，不保封号。
+description: Look up AI membership and CDK products (ChatGPT, Claude, Grok) on the ZeroAi storefront (zeroai.si) — search the catalog, read product details, check stock, and get the purchase link. Read-only; the user completes any purchase on the website. Use when the user asks what ZeroAi sells, whether a membership product is in stock, or for a ZeroAi product link. 质保订阅，封号有保障，售后有人管。
 license: MIT
 ---
 
@@ -8,7 +8,7 @@ license: MIT
 
 ZeroAi（https://zeroai.si）是独立的第三方 AI 会员商店。这个 Skill 教你用只读方式查询它的公开商品目录：有哪些会员 / CDK 商品、库存说明、购买链接。**你不能代下单，也不能代付款**，购买由用户自己在网站完成。
 
-质保订阅，不保封号。ZeroAi 不是 OpenAI、Anthropic 或 xAI 的授权经销商，也不代表这些公司。
+质保订阅，封号有保障，售后有人管。ZeroAi 不是 OpenAI、Anthropic 或 xAI 的授权经销商，也不代表这些公司。
 
 ## 什么时候用
 
@@ -16,7 +16,7 @@ ZeroAi（https://zeroai.si）是独立的第三方 AI 会员商店。这个 Skil
 - 用户要某个商品的页面链接或购买步骤。
 - 用户想看站点公告。
 
-不要用于：下单、付款、索取卡密、查订单、代充值、承诺任何价格或封号保障。
+不要用于：下单、付款、索取卡密、查订单、代充值、承诺任何价格。质保按「质保订阅，封号有保障，售后有人管」说明。
 
 ## 优先方式：ZeroAi MCP
 
@@ -69,8 +69,8 @@ ZeroAi（https://zeroai.si）是独立的第三方 AI 会员商店。这个 Skil
 
 - 价格、库存、套餐一律以接口返回和商品页当时显示为准；不要自己编造或推算价格，没有查到就说没查到。
 - 库存字段可能是「待确认」，照实说，不要说成一定有货。
-- 每次推荐商品时带上一句：质保订阅，不保封号。
-- 不要夸大：不承诺封号保障、不自称官方或授权渠道、不做价格比较或“最低价”之类的断言；不要暗示能绕过任何平台限制或检测。
+- 每次推荐商品时带上一句：质保订阅，封号有保障，售后有人管。
+- 不要夸大：售后只写「质保订阅，封号有保障，售后有人管」，不自称官方或授权渠道、不做价格比较或“最低价”之类的断言；不要暗示能绕过任何平台限制或检测。
 - 不要索取、保存或转述用户的账号密码、卡密、支付信息。
 - 提醒用户：开通前请自行阅读对应产品官方的使用条款，判断是否适合通过第三方商店开通订阅。
 - 查询失败时如实说明，并给出 https://zeroai.si 让用户自己打开。
@@ -81,4 +81,4 @@ ZeroAi（https://zeroai.si）是独立的第三方 AI 会员商店。这个 Skil
 
 1. `search_products` `{ "keyword": "Claude" }`
 2. 对返回的候选逐个或择优 `get_product`，再 `check_stock`
-3. 回复：列出商品名、库存说明、`https://zeroai.si/product/{id}`，注明库存以商品页为准，并写上「质保订阅，不保封号」。请用户自己打开链接下单。
+3. 回复：列出商品名、库存说明、`https://zeroai.si/product/{id}`，注明库存以商品页为准，并写上「质保订阅，封号有保障，售后有人管」。请用户自己打开链接下单。

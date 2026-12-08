@@ -1,7 +1,7 @@
 {
   "name": "zeroai",
   "version": "0.1.0",
-  "description": "Read-only MCP for the ZeroAi storefront: browse AI membership and CDK products, stock, and purchase links. 质保订阅，不保封号。",
+  "description": "Read-only MCP for the ZeroAi storefront: browse AI membership and CDK products, stock, and purchase links. 质保订阅，封号有保障，售后有人管。",
   "mcpServers": {
     "zeroai": {
       "command": "npx",

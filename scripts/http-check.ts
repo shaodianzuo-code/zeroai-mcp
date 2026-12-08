@@ -27,7 +27,7 @@ async function rpc(body: unknown, sessionId?: string): Promise<{ status: number;
 
 const home = await worker.fetch(new Request('https://zeroai-mcp.example/'));
 assert(home.status === 200, `home ${home.status}`);
-assert((await home.text()).includes('质保订阅，不保封号'), 'home disclaimer');
+assert((await home.text()).includes('质保订阅，封号有保障，售后有人管'), 'home disclaimer');
 
 const init = await rpc({
   jsonrpc: '2.0',

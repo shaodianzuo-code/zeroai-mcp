@@ -4,7 +4,7 @@
 
 在 Cursor、Claude、Cline 里查询 [ZeroAi](https://zeroai.si) 商城的 AI 会员与 CDK 商品、库存和购买链接。只读，不下单，也不付款。
 
-质保订阅，不保封号。
+质保订阅，封号有保障，售后有人管。
 
 ZeroAi 是独立的第三方商店。本服务只查询公开商品信息，并给出 `https://zeroai.si/product/{id}`，由你自己在网站完成购买。价格字段来自商店接口，本说明不标价。目录只包含会员与 CDK 商品。
 
@@ -14,7 +14,7 @@ ZeroAi 是独立的第三方商店。本服务只查询公开商品信息，并�
 
 Read-only MCP for the [ZeroAi](https://zeroai.si) storefront. Browse AI membership and CDK products, check stock, and get a purchase link. It does not place orders or take payment.
 
-质保订阅，不保封号。 Subscription warranty applies; account bans are not covered.
+质保订阅，封号有保障，售后有人管。 Subscription warranty included, with after-sales support for account bans.
 
 ZeroAi is an independent third-party store. The server only reads the public catalog and returns `https://zeroai.si/product/{id}` so you can buy on the site yourself. Price fields are passed through from the store API. This document does not quote them. The catalog is limited to membership and CDK products.
 
@@ -47,7 +47,7 @@ Search results use the list endpoint's stock. `check_stock` reads the product de
 
 商品 ID 必须是数字。购买链接只用 `https://zeroai.si/product/{id}`。
 
-成功结果都带有 `disclaimer`：质保订阅，不保封号。
+成功结果都带有 `disclaimer`：质保订阅，封号有保障，售后有人管。
 
 ## 安装 / Install
 
@@ -234,7 +234,7 @@ English:
 
 ## Agent Skill
 
-仓库内附带一个 Agent Skill：[`skills/zeroai/SKILL.md`](skills/zeroai/SKILL.md)（Anthropic Agent Skills 格式），教 AI 助手用只读方式查询 ZeroAi 的 AI 会员与 CDK 商品、库存和购买链接，购买由你自己在网站完成。质保订阅，不保封号。
+仓库内附带一个 Agent Skill：[`skills/zeroai/SKILL.md`](skills/zeroai/SKILL.md)（Anthropic Agent Skills 格式），教 AI 助手用只读方式查询 ZeroAi 的 AI 会员与 CDK 商品、库存和购买链接，购买由你自己在网站完成。质保订阅，封号有保障，售后有人管。
 
 An Agent Skill lives at [`skills/zeroai/SKILL.md`](skills/zeroai/SKILL.md). It teaches an agent to look up ZeroAi membership and CDK products, stock, and purchase links in read-only mode; you complete the purchase on the site yourself.
 

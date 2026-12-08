@@ -58,7 +58,7 @@ try {
     `unexpected tools: ${names.join(',')}`,
   );
   for (const tool of listed.tools) {
-    assert(tool.description?.includes('质保订阅，不保封号'), `${tool.name} description missing disclaimer`);
+    assert(tool.description?.includes('质保订阅，封号有保障，售后有人管'), `${tool.name} description missing disclaimer`);
   }
 
   const categories = await call(client, 'list_categories');
@@ -70,7 +70,7 @@ try {
   samples.search_products = search.json;
   const searchBody = search.json as { items?: { id?: number; name?: string; purchase_url?: string }[]; disclaimer?: string };
   assert(Array.isArray(searchBody.items) && searchBody.items.length > 0 && searchBody.items.length <= 2, 'search items');
-  assert(searchBody.disclaimer === '质保订阅，不保封号。', 'search disclaimer');
+  assert(searchBody.disclaimer === '质保订阅，封号有保障，售后有人管。', 'search disclaimer');
   for (const item of searchBody.items) {
     assert(typeof item.purchase_url === 'string' && /\/product\/\d+$/.test(item.purchase_url), 'purchase url');
     assert(!item.name?.includes('成品号'), 'hidden name returned');
@@ -120,7 +120,7 @@ try {
   const guideBody = guide.json as { purchase_url?: string; text?: string; disclaimer?: string };
   assert(guideBody.purchase_url === 'https://zeroai.si/product/27', 'guide link');
   assert(guideBody.text?.includes('不能代下单'), 'guide steps');
-  assert(guideBody.disclaimer === '质保订阅，不保封号。', 'guide disclaimer');
+  assert(guideBody.disclaimer === '质保订阅，封号有保障，售后有人管。', 'guide disclaimer');
 
   const guideHome = await call(client, 'get_purchase_guide', {});
   assert(!guideHome.isError, guideHome.text);
