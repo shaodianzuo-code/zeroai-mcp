@@ -51,8 +51,8 @@ test('versions and registry manifest stay aligned', () => {
   assert.equal(server.repository.subfolder, undefined);
   assert.match(readFileSync(join(root, 'README.md'), 'utf8'), /github:shaodianzuo-code\/zeroai-mcp/);
   assert.ok(server.description.length > 0 && server.description.length <= 100);
-  assert.match(pkg.description, /质保订阅，不保封号/);
-  assert.match(server.description, /质保订阅，不保封号/);
+  assert.match(pkg.description, /质保订阅，封号有保障，售后有人管/);
+  assert.match(server.description, /质保订阅，封号有保障，售后有人管/);
 });
 
 test('our own copy avoids blocked wording', () => {
@@ -69,10 +69,10 @@ test('our own copy avoids blocked wording', () => {
     assert.equal(own.includes(phrase), false, phrase);
     assert.equal(guide.includes(phrase), false, phrase);
   }
-  assert.match(readme, /质保订阅，不保封号/);
-  assert.match(INSTRUCTIONS, /质保订阅，不保封号/);
+  assert.match(readme, /质保订阅，封号有保障，售后有人管/);
+  assert.match(INSTRUCTIONS, /质保订阅，封号有保障，售后有人管/);
   for (const description of Object.values(TOOLS)) {
-    assert.match(description, /质保订阅，不保封号/);
+    assert.match(description, /质保订阅，封号有保障，售后有人管/);
   }
   assert.doesNotMatch(readme, /¥\d/);
 });

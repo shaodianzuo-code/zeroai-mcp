@@ -1,6 +1,6 @@
 {
   "name": "zeroai",
-  "description": "Read-only ZeroAi storefront lookup: AI membership and CDK products, stock, purchase links. Bundles the zeroai MCP server and an Agent Skill. 质保订阅，不保封号。",
+  "description": "Read-only ZeroAi storefront lookup: AI membership and CDK products, stock, purchase links. Bundles the zeroai MCP server and an Agent Skill. 质保订阅，封号有保障，售后有人管。",
   "version": "0.1.0",
   "author": { "name": "shaodianzuo-code" },
   "homepage": "https://zeroai.si",

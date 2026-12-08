@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.shaodianzuo-code/zeroai-mcp",
   "title": "ZeroAi",
-  "description": "Read-only ZeroAi membership and CDK catalog. 质保订阅，不保封号。",
+  "description": "Read-only ZeroAi membership and CDK catalog. 质保订阅，封号有保障，售后有人管。",
   "websiteUrl": "https://zeroai.si",
   "repository": {
     "url": "https://github.com/shaodianzuo-code/zeroai-mcp",

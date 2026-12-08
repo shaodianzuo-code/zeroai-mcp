@@ -2,7 +2,7 @@
 
 Read-only catalog for the [ZeroAi](https://zeroai.si) storefront. It lists membership and CDK products, stock, and purchase links. It does not place orders or take payment. No API key.
 
-质保订阅，不保封号。
+质保订阅，封号有保障，售后有人管。
 
 Node.js 20 or newer for the npx install. `dist/` is already committed.
 
